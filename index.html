@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع تصنيف أشعة الصدر باستخدام الذكاء الاصطناعي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f6fb;color:#17233b;line-height:1.9}
+header{background:linear-gradient(120deg,#10264d,#245bd5);color:white;padding:55px 20px;text-align:center}
+header h1{font-size:30px;margin:10px auto;max-width:900px}
+header p{max-width:850px;margin:12px auto;color:#e1eaff}
+nav{background:white;padding:13px;text-align:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0001}
+nav a{color:#2457c5;text-decoration:none;margin:7px 10px;font-size:14px;display:inline-block}
+.container{max-width:1100px;margin:25px auto;padding:0 16px}
+.card{background:white;border-radius:15px;padding:23px;margin:18px 0;box-shadow:0 5px 20px #17233b0c;border:1px solid #e5eaf2}
+h2{color:#1949a5;border-right:5px solid #3474e6;padding-right:12px;font-size:23px}
+h3{color:#234b8c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+.stat{background:white;padding:18px;border-radius:13px;text-align:center;box-shadow:0 4px 15px #0000000a}
+.stat strong{display:block;color:#245bd5;font-size:27px}
+.stat span{font-size:13px;color:#68758a}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{padding:12px;border:1px solid #e2e8f0;text-align:center}
+th{background:#eaf0fc;color:#1c438e}
+tr:nth-child(even){background:#f8faff}
+.notice{background:#fff7e8;border-right:5px solid #e4a126;padding:14px;border-radius:8px;margin:15px 0}
+.info{background:#eaf7f4;border-right:5px solid #159477;padding:14px;border-radius:8px;margin:15px 0}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:20px 0}
+.step{background:#eaf0ff;color:#214b9b;border:1px solid #cddcff;padding:12px 17px;border-radius:10px;font-weight:bold;text-align:center}
+.arrow{color:#6380b5;font-size:22px}
+.barrow{display:grid;grid-template-columns:130px 1fr 65px;gap:10px;align-items:center;margin:13px 0;font-size:14px}
+.bar{height:13px;background:#e9edf5;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:#3474e6;border-radius:20px}
+.metric{font-size:25px;color:#245bd5;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+footer{background:#142b50;color:#dce6f7;text-align:center;padding:25px;margin-top:35px}
+a.button{display:inline-block;background:#245bd5;color:white;padding:10px 17px;border-radius:8px;text-decoration:none}
+code{direction:ltr;display:inline-block;background:#eef2f8;padding:2px 6px;border-radius:4px}
+@media(max-width:750px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}header h1{font-size:23px}table{font-size:12px}th,td{padding:8px}.barrow{grid-template-columns:95px 1fr 55px}}
+</style>
+</head>
+<body>
+
+<header>
+<div>مشروع بحثي في الذكاء الاصطناعي والتصوير الطبي</div>
+<h1>تصنيف صور أشعة الصدر باستخدام التعلم العميق</h1>
+<p><b>Chest X-Ray Classification into COVID-19, Normal, and Pneumonia Using Deep Learning</b></p>
+<p>توثيق مراحل تنفيذ المشروع العملي باستخدام Python ونموذج ResNet50 وتقنية Transfer Learning.</p>
+</header>
+
+<nav>
+<a href="#about">نبذة</a>
+<a href="#dataset">قاعدة البيانات</a>
+<a href="#preprocessing">معالجة الصور</a>
+<a href="#model">النموذج</a>
+<a href="#training">التدريب</a>
+<a href="#results">النتائج</a>
+<a href="#testing">اختبار صورة</a>
+<a href="#limitations">القيود</a>
+</nav>
+
+<div class="container">
+
+<div class="stats">
+<div class="stat"><strong>21,165</strong><span>إجمالي الصور</span></div>
+<div class="stat"><strong>4</strong><span>فئات التصنيف الفعلية</span></div>
+<div class="stat"><strong>86.49%</strong><span>دقة الاختبار</span></div>
+<div class="stat"><strong>0.975</strong><span>Macro ROC-AUC</span></div>
+</div>
+
+<section id="about" class="card">
+<h2>1. نبذة عن المشروع</h2>
+<p>
+يهدف هذا المشروع إلى تطوير نموذج تعلم عميق لتحليل صور أشعة الصدر وتصنيفها اعتماداً على الخصائص البصرية المستخلصة من الصور. تم استخدام نموذج ResNet50 المدرب مسبقاً، مع الاستفادة من تقنية التعلم بالنقل (Transfer Learning)، وإضافة طبقة تصنيف نهائية تتناسب مع الفئات الموجودة في قاعدة البيانات.
+</p>
+<p>
+تم تنفيذ المشروع باستخدام لغة Python ومكتبات TensorFlow وKeras داخل بيئة Google Colab، كما تم حفظ النموذج والنتائج النهائية في Google Drive.
+</p>
+<div class="notice">
+<b>توضيح بخصوص الفئات:</b>
+العنوان البحثي المعتمد يذكر COVID-19 وNormal وPneumonia، لكن النموذج البرمجي الفعلي يصنف الصور إلى أربع فئات مستقلة: COVID وLung Opacity وNormal وViral Pneumonia. عتامة الرئة (Lung Opacity) علامة تصويرية وليست تشخيصاً مرادفاً للالتهاب الرئوي.
+</div>
+</section>
+
+<section id="dataset" class="card">
+<h2>2. قاعدة البيانات (Dataset)</h2>
+<h3>COVID-19 Radiography Database</h3>
+<p>
+تم استخدام قاعدة بيانات COVID-19 Radiography Database المتاحة على منصة Kaggle، وهي مجموعة صور أشعة صدر موزعة على أربع فئات.
+</p>
+<p>
+<a class="button" href="https://www.kaggle.com/datasets/tawsifurrahman/covid19-radiography-database" target="_blank">زيارة مصدر قاعدة البيانات</a>
+</p>
+<table>
+<tr><th>الفئة</th><th>عدد الصور</th><th>النسبة التقريبية</th></tr>
+<tr><td>Normal</td><td>10,192</td><td>48.16%</td></tr>
+<tr><td>Lung Opacity</td><td>6,012</td><td>28.40%</td></tr>
+<tr><td>COVID</td><td>3,616</td><td>17.09%</td></tr>
+<tr><td>Viral Pneumonia</td><td>1,345</td><td>6.35%</td></tr>
+<tr><th>المجموع</th><th>21,165</th><th>100%</th></tr>
+</table>
+<h3>التوزيع العددي للفئات</h3>
+<div class="barrow"><span>Normal</span><div class="bar"><span style="width:100%"></span></div><b>10,192</b></div>
+<div class="barrow"><span>Lung Opacity</span><div class="bar"><span style="width:59%"></span></div><b>6,012</b></div>
+<div class="barrow"><span>COVID</span><div class="bar"><span style="width:35.5%"></span></div><b>3,616</b></div>
+<div class="barrow"><span>Viral Pneumonia</span><div class="bar"><span style="width:13.2%"></span></div><b>1,345</b></div>
+<div class="info">
+يوضح التوزيع وجود تفاوت في عدد الصور بين الفئات، لذلك تم استخدام أوزان الفئات أثناء التدريب للمساعدة في التعامل مع عدم توازن البيانات.
+</div>
+</section>
+
+<section id="preprocessing" class="card">
+<h2>3. معالجة الصور (Image Preprocessing)</h2>
+<p>قبل إدخال الصور إلى النموذج، تم تنفيذ مجموعة من عمليات المعالجة لتوحيد شكل البيانات وتجهيزها:</p>
+<ul>
+<li>تغيير حجم الصور إلى 224 × 224 بكسل.</li>
+<li>تحويل الصور إلى ثلاث قنوات لونية RGB.</li>
+<li>تطبيق الدالة <code>preprocess_input</code> المتوافقة مع ResNet50.</li>
+<li>تجميع الصور ضمن دفعات بحجم 32 صورة.</li>
+<li>استخدام آلية Prefetch لتحسين تدفق البيانات أثناء التدريب.</li>
+<li>خلط بيانات مجموعة التدريب لتقليل الاعتماد على ترتيب الصور.</li>
+</ul>
+<p>تساعد هذه الخطوات على جعل الصور متوافقة مع متطلبات إدخال النموذج المستخدم.</p>
+</section>
+
+<section class="card">
+<h2>4. تقسيم البيانات (Dataset Splitting)</h2>
+<p>تم تقسيم قاعدة البيانات إلى ثلاث مجموعات باستخدام Stratified Splitting للمحافظة على التوزيع النسبي للفئات.</p>
+<table>
+<tr><th>المجموعة</th><th>النسبة</th><th>عدد الصور</th><th>الاستخدام</th></tr>
+<tr><td>Training</td><td>70%</td><td>14,815</td><td>تدريب النموذج</td></tr>
+<tr><td>Validation</td><td>15%</td><td>3,175</td><td>متابعة الأداء أثناء التدريب</td></tr>
+<tr><td>Testing</td><td>15%</td><td>3,175</td><td>التقييم النهائي</td></tr>
+<tr><th>المجموع</th><th>100%</th><th>21,165</th><th>—</th></tr>
+</table>
+<p>تم استخدام قيمة <code>random_state=42</code> لتثبيت عملية التقسيم عند إعادة تنفيذها مع ثبات ترتيب البيانات.</p>
+</section>
+
+<section id="model" class="card">
+<h2>5. بناء النموذج (Model Architecture)</h2>
+<h3>ResNet50</h3>
+<p>
+تم اختيار نموذج ResNet50 المدرب مسبقاً على ImageNet، واستخدامه لاستخراج الخصائص البصرية من صور الأشعة. اعتمد المشروع على Transfer Learning، مع تجميد طبقات النموذج الأساسي وإضافة طبقات تصنيف جديدة.
+</p>
+<div class="flow">
+<div class="step">صورة الإدخال<br>224 × 224 × 3</div><span class="arrow">↓</span>
+<div class="step">ResNet50<br>Base Model Frozen</div><span class="arrow">↓</span>
+<div class="step">Global Average<br>Pooling 2D</div><span class="arrow">↓</span>
+<div class="step">Dropout<br>0.3</div><span class="arrow">↓</span>
+<div class="step">Dense Layer<br>Softmax</div>
+</div>
+<div class="grid">
+<div class="step">COVID</div>
+<div class="step">Lung Opacity</div>
+<div class="step">Normal</div>
+<div class="step">Viral Pneumonia</div>
+</div>
+<h3>عدد معاملات النموذج</h3>
+<table>
+<tr><th>نوع المعاملات</th><th>العدد</th></tr>
+<tr><td>إجمالي المعاملات</td><td>23,595,908</td></tr>
+<tr><td>المعاملات القابلة للتدريب</td><td>8,196</td></tr>
+<tr><td>المعاملات غير القابلة للتدريب</td><td>23,587,712</td></tr>
+</table>
+</section>
+
+<section id="training" class="card">
+<h2>6. إعدادات تدريب النموذج</h2>
+<table>
+<tr><th>الإعداد</th><th>القيمة المستخدمة</th></tr>
+<tr><td>Optimizer</td><td>Adam</td></tr>
+<tr><td>Learning Rate</td><td>0.0001</td></tr>
+<tr><td>Loss Function</td><td>Sparse Categorical Crossentropy</td></tr>
+<tr><td>Metric</td><td>Accuracy</td></tr>
+<tr><td>Batch Size</td><td>32</td></tr>
+<tr><td>Maximum Epochs</td><td>10</td></tr>
+<tr><td>Dropout</td><td>0.3</td></tr>
+</table>
+<h3>أوزان الفئات (Class Weights)</h3>
+<table>
+<tr><th>الفئة</th><th>الوزن</th></tr>
+<tr><td>COVID</td><td>1.4634</td></tr>
+<tr><td>Lung_Opacity</td><td>0.8802</td></tr>
+<tr><td>Normal</td><td>0.5192</td></tr>
+<tr><td>Viral Pneumonia</td><td>3.9318</td></tr>
+</table>
+<h3>آليات متابعة التدريب</h3>
+<ul>
+<li><b>ModelCheckpoint:</b> حفظ أفضل نموذج وفق Validation Accuracy.</li>
+<li><b>EarlyStopping:</b> إيقاف التدريب عند توقف تحسن Validation Loss، مع استعادة أفضل الأوزان.</li>
+<li><b>ReduceLROnPlateau:</b> خفض معدل التعلم عند توقف تحسن قيمة الخسارة.</li>
+</ul>
+</section>
+
+<section id="results" class="card">
+<h2>7. النتائج النهائية (Model Evaluation)</h2>
+<div class="grid">
+<div class="stat"><span>Test Accuracy</span><strong>86.49%</strong></div>
+<div class="stat"><span>Test Loss</span><strong>0.3765</strong></div>
+<div class="stat"><span>Macro ROC-AUC</span><strong>0.9750</strong></div>
+<div class="stat"><span>Weighted F1-score</span><strong>86.59%</strong></div>
+</div>
+<p>تم تقييم النموذج باستخدام مجموعة الاختبار المكونة من 3,175 صورة.</p>
+<h3>تقرير التصنيف (Classification Report)</h3>
+<table>
+<tr><th>الفئة</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Support</th></tr>
+<tr><td>COVID</td><td>74.27%</td><td>89.48%</td><td>81.17%</td><td>542</td></tr>
+<tr><td>Lung_Opacity</td><td>90.33%</td><td>80.82%</td><td>85.31%</td><td>902</td></tr>
+<tr><td>Normal</td><td>91.24%</td><td>87.25%</td><td>89.20%</td><td>1,529</td></tr>
+<tr><td>Viral Pneumonia</td><td>78.26%</td><td>98.02%</td><td>87.03%</td><td>202</td></tr>
+<tr><th>Macro Average</th><th>83.53%</th><th>88.89%</th><th>85.68%</th><th>3,175</th></tr>
+<tr><th>Weighted Average</th><th>87.26%</th><th>86.49%</th><th>86.59%</th><th>3,175</th></tr>
+</table>
+<h3>تفسير النتائج</h3>
+<ul>
+<li>حققت فئة Normal أعلى قيمة F1-score بمقدار 89.20%.</li>
+<li>حققت فئة Viral Pneumonia أعلى Recall بمقدار 98.02%، مع الانتباه إلى أن عدد صورها في الاختبار 202 صورة فقط.</li>
+<li>بلغ Recall لفئة COVID مقدار 89.48%، بينما بلغت Precision مقدار 74.27%، ما يشير إلى وجود صور من فئات أخرى صُنفت خطأً على أنها COVID.</li>
+</ul>
+<div class="info">
+يقيس ROC-AUC قدرة النموذج على التمييز بين الفئات عبر عتبات مختلفة، بينما تقيس Accuracy نسبة التنبؤات الصحيحة عند قاعدة القرار المستخدمة. لذلك لا يوجد تعارض بين ارتفاع AUC مقارنة بالدقة.
+</div>
+<h3>ملفات الرسوم البيانية</h3>
+<p>تم حفظ ملف مصفوفة الالتباس باسم <code>confusion_matrix.png</code>، وملف منحنى ROC باسم <code>roc_curve.png</code> ضمن ملفات المشروع. يجب إرفاق الصورتين الفعليتين هنا عند تجهيز النسخة النهائية المنشورة.</p>
+</section>
+
+<section id="testing" class="card">
+<h2>8. اختبار صورة أشعة جديدة</h2>
+<p>تم اختبار النموذج على صورة أشعة منفردة خارج مجموعة الاختبار، وسجل النموذج المخرجات الآتية:</p>
+<table>
+<tr><th>الفئة</th><th>درجة النموذج</th></tr>
+<tr><td>COVID</td><td><b>94.35%</b></td></tr>
+<tr><td>Lung Opacity</td><td>3.52%</td></tr>
+<tr><td>Normal</td><td>1.18%</td></tr>
+<tr><td>Viral Pneumonia</td><td>0.96%</td></tr>
+</table>
+<div class="notice">
+كان أعلى مخرج للنموذج هو COVID بنسبة 94.35%. هذه الدرجة تمثل مخرج Softmax النسبي بين الفئات، ولا تعني احتمالاً سريرياً مؤكداً للإصابة.
+</div>
+</section>
+
+<section class="card">
+<h2>9. ملفات المشروع المحفوظة</h2>
+<table>
+<tr><th>اسم الملف</th><th>وظيفته</th></tr>
+<tr><td>best_resnet50.keras</td><td>النموذج المدرب المحفوظ</td></tr>
+<tr><td>confusion_matrix.png</td><td>مصفوفة الالتباس</td></tr>
+<tr><td>roc_curve.png</td><td>منحنيات ROC</td></tr>
+<tr><td>classification_report.csv</td><td>تقرير مقاييس التصنيف</td></tr>
+<tr><td>final_model_results.csv</td><td>ملخص النتائج النهائية</td></tr>
+<tr><td>README.txt</td><td>وصف المشروع وإعداداته</td></tr>
+</table>
+<p>تم حفظ ملفات المشروع ضمن مجلد Google Drive باسم:</p>
+<p dir="ltr"><code>COVID_19_Chest_Xray_ResNet50_Project</code></p>
+</section>
+
+<section id="limitations" class="card">
+<h2>10. القيود والملاحظات العلمية</h2>
+<ul>
+<li>توجد فروقات في أعداد الصور بين الفئات، واستخدام Class Weights لا يلغي جميع آثار عدم التوازن.</li>
+<li>تم تجميد طبقات ResNet50 الأساسية وتدريب طبقة التصنيف المضافة فقط، لذلك لا يمثل التنفيذ عملية Fine-tuning كاملة.</li>
+<li>سجل التدريب التفصيلي لم يبقَ متاحاً بعد إعادة تشغيل بيئة التنفيذ، لذلك لا تُعرض منحنيات تدريب وتحقق غير محفوظة.</li>
+<li>تم توثيق تقسيم البيانات على مستوى الصور، ولم يتم التحقق من استقلال صور المرضى بين مجموعات التدريب والتحقق والاختبار.</li>
+<li>لم يتم إثبات أداء النموذج على قواعد بيانات خارجية أو أجهزة تصوير مختلفة.</li>
+<li>النموذج تجريبي وبحثي، ولا يُعد بديلاً عن الطبيب أو الفحوصات المختبرية ولا يستخدم للتشخيص الطبي.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>11. الخلاصة</h2>
+<p>
+تم تنفيذ مشروع لتصنيف صور أشعة الصدر باستخدام التعلم العميق ونموذج ResNet50 وتقنية Transfer Learning. اعتمد المشروع على 21,165 صورة موزعة على أربع فئات فعلية، وحقق النموذج دقة اختبار بلغت 86.49% وMacro ROC-AUC بلغ 0.975. تمثل هذه النتائج تقييماً تجريبياً لأداء النموذج ضمن قاعدة البيانات المستخدمة، مع ضرورة مراعاة القيود المنهجية وعدم استخدامه بديلاً عن التقييم الطبي.
+</p>
+</section>
+
+</div>
+
+<footer>
+<p>مشروع تصنيف صور أشعة الصدر باستخدام التعلم العميق</p>
+<p>Python • TensorFlow • Keras • ResNet50 • Google Colab</p>
+<p>توثيق المراحل العملية والنتائج لأغراض البحث العلمي والتعليم.</p>
+</footer>
+
+</body>
+</html>
